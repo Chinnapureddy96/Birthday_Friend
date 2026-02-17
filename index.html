@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Kowsi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    text-align:center;
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+    background-size:400% 400%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Opening Screen */
+#openingScreen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    transition:1s;
+}
+
+#openingScreen h1{
+    font-family:'Great Vibes', cursive;
+    font-size:50px;
+    color:#ff4e78;
+}
+
+.open-btn{
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#ff4e78;
+    color:white;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+.open-btn:hover{
+    transform:scale(1.1);
+}
+
+/* Main Content Hidden Initially */
+#mainContent{
+    display:none;
+    padding:40px 20px;
+}
+
+/* Headings */
+h2{
+    font-family:'Great Vibes', cursive;
+    font-size:70px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #fff; }
+    to{ text-shadow:0 0 30px #ff0080; }
+}
+
+h3{
+    font-family:'Dancing Script', cursive;
+    font-size:45px;
+}
+
+/* Message */
+.message{
+    max-width:800px;
+    margin:20px auto;
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* Images */
+img{
+    width:80%;
+    max-width:400px;
+    border-radius:20px;
+    margin:20px auto;
+    display:block;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Buttons */
+button{
+    padding:15px 45px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    margin:20px auto;
+    display:block;
+    transition:0.4s;
+    font-weight:bold;
+}
+
+.tqu-btn{
+    background:linear-gradient(45deg,#ff4e78,#ff0080);
+    color:white;
+}
+
+.mu-btn{
+    background:linear-gradient(45deg,#6a5acd,#836fff);
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+/* Falling Hearts */
+.heart{
+    position:fixed;
+    top:-10vh;
+    pointer-events:none;
+    animation:fall linear forwards;
+    z-index:9999;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-10vh) scale(0.6);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) scale(1.3);
+        opacity:0;
+    }
+}
+
+/* Firework Sparks */
+.spark{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    pointer-events:none;
+    animation:explode 1.5s ease-out forwards;
+    z-index:2000;
+}
+
+@keyframes explode{
+    0%{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    100%{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Opening Screen -->
+<div id="openingScreen">
+    <h1>Tap to Open Your Surprise 💖</h1>
+    <button class="open-btn" onclick="openSurprise()">Open 🎁</button>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Main Content -->
+<div id="mainContent">
+
+<h2>Happy Birthday</h2>
+<h3>Kowsi 💖</h3>
+
+<div class="message">
+We don't meet people by accident. We are meant to cross paths for a reason.
+I hope that you are reminded of just how lucky I feel that our paths crossed.
+Birthdays come each and every year, but
+</div>
+
+<div class="message" style="font-family:'Dancing Script',cursive;font-size:30px;">
+friends like you only come once in a lifetime...
+</div>
+
+<img src="Birthday1.jpg">
+
+<button class="tqu-btn" style="width: 300px;" onclick="showTQU()">💖 TQU 💖</button>
+<button class="mu-btn" style="width: 300px;" onclick="showMU()">💜 MU 💜</button>
+
+<div id="tquSection" class="hidden">
+    <div class="message">
+        Thank you for being my biggest support, my happiness,
+        and my beautiful blessing in life 💕
+    </div>
+    <img src="Sparks.jpg">
+</div>
+
+<div id="muSection" class="hidden">
+    <div class="message">
+        I really miss you so much 🥺  
+        Please call me... I miss your calls and messages badly ❤️
+    </div>
+    <img src="miss1.jpg">
+</div>
+
+</div>
+
+<script>
+
+let heartInterval=null;
+
+/* Fireworks */
+function createFireworks(){
+    const colors=["#ff0080","#ffcc00","#00e6ff","#ff4d4d","#ffffff"];
+
+    for(let i=0;i<5;i++){
+        setTimeout(()=>{
+            let centerX=Math.random()*window.innerWidth;
+            let centerY=Math.random()*window.innerHeight/2;
+
+            for(let j=0;j<40;j++){
+                let spark=document.createElement("div");
+                spark.classList.add("spark");
+                spark.style.background=colors[Math.floor(Math.random()*colors.length)];
+                spark.style.left=centerX+"px";
+                spark.style.top=centerY+"px";
+
+                let angle=Math.random()*2*Math.PI;
+                let distance=Math.random()*150+50;
+
+                let x=Math.cos(angle)*distance+"px";
+                let y=Math.sin(angle)*distance+"px";
+
+                spark.style.setProperty("--x",x);
+                spark.style.setProperty("--y",y);
+
+                document.body.appendChild(spark);
+                setTimeout(()=>{spark.remove();},1500);
+            }
+        },i*400);
+    }
+}
+
+/* Open Surprise */
+function openSurprise(){
+    createFireworks();  // 🎆 Sparks added
+    document.getElementById("openingScreen").style.opacity="0";
+    setTimeout(()=>{
+        document.getElementById("openingScreen").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        document.getElementById("bgMusic").play();
+        createHeartsBurst();
+    },1000);
+}
+
+/* Heart Burst */
+function createHeartsBurst(){
+    for(let i=0;i<40;i++){
+        createHeart();
+    }
+}
+
+/* Create Heart */
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    const symbols=["💖","💘","💕","💓","💞","💝"];
+    heart.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*30+20)+"px";
+    heart.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},7000);
+}
+
+/* Start Rain */
+function startHeartRain(){
+    if(heartInterval) return;
+    heartInterval=setInterval(createHeart,150);
+}
+
+/* Stop Rain */
+function stopHeartRain(){
+    if(heartInterval){
+        clearInterval(heartInterval);
+        heartInterval=null;
+    }
+}
+
+/* Buttons */
+function showTQU(){
+    document.getElementById("tquSection").classList.remove("hidden");
+    document.getElementById("muSection").classList.add("hidden");
+    startHeartRain();
+}
+
+function showMU(){
+    document.getElementById("muSection").classList.remove("hidden");
+    document.getElementById("tquSection").classList.add("hidden");
+    stopHeartRain();
+}
+
+</script>
+
+</body>
+</html>
